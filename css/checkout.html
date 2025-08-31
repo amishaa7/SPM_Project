@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+    <a href="cart.html">← Back to Cart</a>
+  </header>
+
+  <main>
+    <form id="checkout-form">
+      <label>
+        Full Name:<br />
+        <input type="text" name="fullname" required />
+      </label><br /><br />
+
+      <label>
+        Address:<br />
+        <textarea name="address" required></textarea>
+      </label><br /><br />
+
+      <label>
+        Email:<br />
+        <input type="email" name="email" required />
+      </label><br /><br />
+
+      <button type="submit">Place Order</button>
+    </form>
+
+    <p id="order-message" style="color: green; font-weight: bold;"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('checkout-form');
+    const message = document.getElementById('order-message');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Simple order "processing"
+      message.textContent = 'Thank you for your order, ' + form.fullname.value + '!';
+
+      // Clear cart after order placed
+      localStorage.removeItem('cart');
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
